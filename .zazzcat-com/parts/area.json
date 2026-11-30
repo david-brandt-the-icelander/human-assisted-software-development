@@ -1,0 +1,28 @@
+{
+  "kind": "area",
+  "title": "human-assisted-software-development",
+  "entities": [
+    {
+      "id": "hasd",
+      "title": "human-assisted-software-development",
+      "summary": "HASD: a methodology for software development in which AI drives and humans guide, kept as the agent skills other repositories copy.",
+      "purpose": "The repository root holds the methodology's agent-facing part in `Agents/` (the skills, a fictional example zspace, and the schema and checker of the zspace metadata standard), its own description in `.zazzcat-com/`, and AGENTS.md, the instructions for agents working here.",
+      "boundaries": [
+        "This repository is the original of `Agents/Skills`. Other repositories copy it, with `Agents/Zspace` and optionally `Agents/Examples`, to `Meta/Agents/`, and a change is made here and copied there; this repository holds no `Meta/Agents` copy of itself.",
+        "`Agents/Zspace` is a copy of the standard's schema and checker; the standard is the source, and a change is made there.",
+        "The zspace-explorer, which shows a zspace, lives in its own repository; nothing here builds or deploys it."
+      ],
+      "evidenceStatus": "documented",
+      "sources": [
+        {
+          "path": "README.md",
+          "symbol": "Layout"
+        },
+        {
+          "path": "AGENTS.md",
+          "symbol": "The zspace"
+        }
+      ]
+    }
+  ]
+}

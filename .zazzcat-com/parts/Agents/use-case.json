@@ -1,0 +1,109 @@
+{
+  "kind": "use-case",
+  "title": "Agents: use cases",
+  "description": "How an agent checks what it wrote.",
+  "sources": [
+    {
+      "path": "Agents/Zspace/check.py",
+      "symbol": "check"
+    }
+  ],
+  "entities": [
+    {
+      "id": "check-zspace",
+      "name": "Check a zspace",
+      "description": "Before finishing, an agent runs the checker from the repository root and fixes what it reports.",
+      "sources": [
+        {
+          "path": "Agents/Zspace/check.py",
+          "symbol": "check"
+        },
+        {
+          "path": "Agents/Skills/populate-dev/skill.md",
+          "symbol": "Checking"
+        }
+      ],
+      "actor": "Coding agent",
+      "actorRef": ".#actor/coding-agent",
+      "goal": "Know that the documents it wrote are well-formed, or which one to fix.",
+      "preconditions": [
+        "The repository has a zspace entry document.",
+        "Python and the `jsonschema` package are installed."
+      ],
+      "postconditions": [
+        "Every problem the checker finds has been fixed or reported."
+      ],
+      "flow": [
+        {
+          "id": "run",
+          "actor": "Coding agent",
+          "participantKind": "actor",
+          "actorRef": ".#actor/coding-agent",
+          "action": "Runs the checker on the entry document.",
+          "sources": [
+            {
+              "path": "Agents/Skills/populate-dev/skill.md",
+              "symbol": "Checking"
+            }
+          ]
+        },
+        {
+          "id": "read",
+          "actor": "Checker",
+          "participantKind": "system",
+          "action": "Reads the entry document and every document it holds.",
+          "sources": [
+            {
+              "path": "Agents/Zspace/check.py",
+              "symbol": "gather"
+            }
+          ]
+        },
+        {
+          "id": "test",
+          "actor": "Checker",
+          "participantKind": "system",
+          "action": "Tests each against the schema, then checks ids and references.",
+          "sources": [
+            {
+              "path": "Agents/Zspace/check.py",
+              "symbol": "check"
+            }
+          ]
+        },
+        {
+          "id": "fix",
+          "actor": "Coding agent",
+          "participantKind": "actor",
+          "actorRef": ".#actor/coding-agent",
+          "action": "Reads the problems and fixes them, then runs the checker again.",
+          "sources": [
+            {
+              "path": "Agents/Skills/populate-dev/skill.md",
+              "symbol": "Checking"
+            }
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "atStep": "read",
+          "condition": "A file cannot be read or is not JSON.",
+          "outcome": "It is reported with its path and the others are still checked.",
+          "sources": [
+            {
+              "path": "Agents/Zspace/check.py",
+              "symbol": "read"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedViews": [
+    {
+      "ref": "Agents#operation",
+      "relationship": "The operation it runs."
+    }
+  ]
+}

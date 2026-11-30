@@ -1,0 +1,40 @@
+{
+  "kind": "capability",
+  "title": "Agents: capabilities",
+  "description": "What the checker can do for an agent.",
+  "sources": [
+    {
+      "path": "Agents/Zspace/check.py",
+      "symbol": "check"
+    }
+  ],
+  "entities": [
+    {
+      "id": "zspace-checking",
+      "name": "Checking a zspace",
+      "description": "Says whether a zspace is well-formed and its references resolve.",
+      "sources": [
+        {
+          "path": "Agents/Zspace/check.py",
+          "symbol": "check"
+        }
+      ],
+      "responsibility": "Tests a zspace against the standard's schema, then checks that ids are unique and every reference resolves.",
+      "operations": [
+        {
+          "path": "Agents/Zspace/check.py",
+          "symbol": "check"
+        }
+      ],
+      "access": [
+        "Anyone with a checkout and the `jsonschema` package; nothing is checked."
+      ]
+    }
+  ],
+  "relatedViews": [
+    {
+      "ref": "Agents#operation",
+      "relationship": "The operation that carries it out."
+    }
+  ]
+}

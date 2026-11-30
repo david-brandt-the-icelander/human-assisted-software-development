@@ -1,0 +1,56 @@
+{
+  "kind": "operation",
+  "title": "Agents: operations",
+  "description": "The one thing the checker does.",
+  "sources": [
+    {
+      "path": "Agents/Zspace/check.py",
+      "symbol": "check"
+    }
+  ],
+  "entities": [
+    {
+      "id": "check-zspace",
+      "name": "Check a zspace",
+      "description": "Tests an entry document, and the documents it holds, against the schema, then checks ids and references.",
+      "sources": [
+        {
+          "path": "Agents/Zspace/check.py",
+          "symbol": "check"
+        },
+        {
+          "path": "Agents/Zspace/check.py",
+          "symbol": "gather"
+        },
+        {
+          "path": "Agents/Zspace/check.py",
+          "symbol": "references"
+        }
+      ],
+      "entrypoint": {
+        "path": "Agents/Zspace/check.py",
+        "symbol": "check"
+      },
+      "action": "query",
+      "transport": "python3 Agents/Zspace/check.py <path to zspace.json> [--json]",
+      "authorization": "None: it reads files and changes nothing.",
+      "result": "One problem per line, or `valid`; exit status 1 if there is any problem. With --json, the problems as a list.",
+      "failures": [
+        "A file cannot be read or is not JSON: it is reported with its path.",
+        "A document does not match the schema: reported with where and what.",
+        "Two documents share an area and an id, or two records share an id: reported.",
+        "A reference, an actor reference or an edge names nothing: reported."
+      ]
+    }
+  ],
+  "relatedViews": [
+    {
+      "ref": "Agents#capability",
+      "relationship": "The capability this is the way in to."
+    },
+    {
+      "ref": "Agents#use-case",
+      "relationship": "The use case that runs it."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "kind": "verification",
+  "title": "Agents: verification",
+  "entities": [
+    {
+      "id": "example-passes",
+      "title": "The example zspace passes the checker",
+      "summary": "The fictional example zspace is valid, so the examples the skills point at are well-formed.",
+      "criteria": [
+        "`Agents/Examples/zspace.json` is valid."
+      ],
+      "checks": [
+        {
+          "type": "manual",
+          "command": "python3 Agents/Zspace/check.py Agents/Examples/zspace.json",
+          "description": "Prints `valid` and exits 0."
+        }
+      ],
+      "evidenceStatus": "documented"
+    }
+  ]
+}

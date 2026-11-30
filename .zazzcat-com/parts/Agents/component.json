@@ -1,0 +1,63 @@
+{
+  "kind": "component",
+  "title": "Agents: its parts",
+  "description": "Skills, rules, the standard's schema and checker, and a fictional example.",
+  "sources": [
+    {
+      "path": "Agents/Skills/README.md",
+      "symbol": "The skills"
+    }
+  ],
+  "components": [
+    {
+      "id": "skills",
+      "name": "Skills",
+      "responsibility": "One skill per kind of document an agent writes, and populate-dev to decide which.",
+      "area": "Agents/Skills"
+    },
+    {
+      "id": "knowledge",
+      "name": "Knowledge rules",
+      "responsibility": "The rules for writing knowledge: one owner per fact, evidence or a label, work ends by being deleted.",
+      "area": "Agents/Knowledge"
+    },
+    {
+      "id": "zspace",
+      "name": "Zspace checker",
+      "responsibility": "The standard's schema and the checker that tests a zspace against it.",
+      "area": "Agents/Zspace"
+    },
+    {
+      "id": "examples",
+      "name": "Example zspace",
+      "responsibility": "A fictional zspace with a document of every kind, which the skills point at.",
+      "area": "Agents/Examples"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "skills",
+      "to": "zspace",
+      "kind": "depends-on",
+      "description": "Tell the agent to run the checker."
+    },
+    {
+      "from": "skills",
+      "to": "examples",
+      "kind": "depends-on",
+      "description": "Each skill points at its example document."
+    },
+    {
+      "from": "skills",
+      "to": "knowledge",
+      "kind": "depends-on",
+      "description": "describe-knowledge follows its rules."
+    },
+    {
+      "from": "examples",
+      "to": "zspace",
+      "kind": "depends-on",
+      "description": "Passes the checker."
+    }
+  ]
+}

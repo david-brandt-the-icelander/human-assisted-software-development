@@ -55,6 +55,8 @@ def gather(entry_path, entry, problems):
         for path in sorted(root.rglob("*.json")):
             doc = read(path, problems)
             if not isinstance(doc, dict):
+                if doc is not None:
+                    problems.append(f"{path}: not a JSON object")
                 continue
             relative = path.relative_to(root).with_suffix("")
             area = "." if len(relative.parts) == 1 else "/".join(relative.parts[:-1])
@@ -72,6 +74,8 @@ def gather(entry_path, entry, problems):
             doc = read(path, problems) if path.is_file() else problems.append(f"documents/{index}: file {item['file']} does not exist")
             if isinstance(doc, dict):
                 out.append((str(path), doc, True))
+            elif doc is not None:
+                problems.append(f"{path}: not a JSON object")
         else:
             out.append((f"documents/{index}", item, False))
     return out
@@ -114,6 +118,8 @@ def check(entry_path):
     for place, doc, is_file in documents:
         validator = DOCUMENT_V if is_file else EMBEDDED_V
         problems += [f"{place}: {where(e)}: {e.message[:200]}" for e in validator.iter_errors(doc)]
+        if is_file and "area" not in doc:
+            problems.append(f"{place}: (document): area is required")
         if not isinstance(doc.get("area"), str):
             continue
         key = (doc["area"], doc.get("id", doc.get("kind")))

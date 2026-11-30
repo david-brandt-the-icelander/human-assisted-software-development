@@ -1,0 +1,46 @@
+{
+  "kind": "actor",
+  "title": "Actors",
+  "description": "Who uses this repository.",
+  "sources": [
+    {
+      "path": "Agents/Skills/README.md",
+      "symbol": "Agent skills"
+    },
+    {
+      "path": "AGENTS.md",
+      "symbol": "The zspace"
+    }
+  ],
+  "entities": [
+    {
+      "id": "coding-agent",
+      "name": "Coding agent",
+      "description": "An agent that documents a repository with the skills.",
+      "details": "Evidence: `Agents/Skills/README.md` (`Agent skills`: skills that tell an agent how to do one job in a repository, in a format Claude Code and Codex read), the front matter (`name`, `description`) of each `Agents/Skills/*/skill.md`, `Agents/Skills/populate-dev/skill.md` (`Checking`: run the checker and fix what it reports), `AGENTS.md` (`The zspace`).",
+      "sources": [
+        {
+          "path": "Agents/Skills/README.md",
+          "symbol": "Agent skills"
+        },
+        {
+          "path": "Agents/Skills/populate-dev/skill.md",
+          "symbol": "Checking"
+        }
+      ],
+      "actorKind": "agent",
+      "goals": [
+        "To know that the documents it wrote are well-formed, or which one to fix ([check a zspace](Agents#use-case/check-zspace))."
+      ],
+      "reach": [
+        "A checkout of the repository: the `skill.md` files it reads, matching a task against each skill's `description`, and the checker it runs with Python and the `jsonschema` package. In a repository that has adopted the skills, the same files under `Meta/Agents/`. Nothing here tells an agent from a person: anyone with a checkout can read the skills and run the checker."
+      ]
+    }
+  ],
+  "relatedViews": [
+    {
+      "ref": "Agents#use-case",
+      "relationship": "What the agent does with the checker."
+    }
+  ]
+}

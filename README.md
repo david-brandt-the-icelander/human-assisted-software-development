@@ -4,20 +4,18 @@ A methodology for software development in an age where AI has taken the driver's
 ## Layout
 
 ```
-.dev/                      what this repository records about itself, as the skills below describe
-Actors/                    the actors its .dev files name, one file each
+.zazzcat-com/              what this repository records about itself: its zspace, in the directory form
 AGENTS.md                  instructions for agents working in this repository
 Agents/
-  Knowledge/               the catalogue of knowledge files kept in .dev/ folders (vision, backlog,
-                           plans, decisions, requirements, delivery, operation and the rest): a schema
-                           and a fictional example per kind, and validate_knowledge.py
-  Skills/                  agent skills: the diagrams and behavior views kept in .dev/ folders, with
-                           their schemas, examples and validate_diagrams.py; describe-knowledge for
-                           the knowledge files; and populate-dev, which decides what a folder needs
-  .dev/                    the validators' views, and the records about Skills/ and Knowledge/, which
-                           hold no .dev folder of their own because other repositories copy them whole
+  Skills/                  agent skills: one per kind of document an agent writes into a zspace
+                           (the diagrams, the behavior views, actors and knowledge), and populate-dev,
+                           which decides what an area needs
+  Knowledge/               the rules for writing knowledge: one owner per fact, evidence or a label,
+                           work ends by being deleted
+  Zspace/                  copies of the standard's schemas and of its checker
+  Examples/                a fictional zspace with a document of every kind the skills write
 ```
 
-[`Agents/Skills/`](Agents/Skills/README.md) and [`Agents/Knowledge/`](Agents/Knowledge/README.md) each have a `README.md` saying what is in them and how to use them.
+The format the skills write is defined by [the zspace metadata standard](https://zazzcat.com/pearls/zspace-metadata-standard.md). [`Agents/Skills/`](Agents/Skills/README.md), [`Agents/Knowledge/`](Agents/Knowledge/README.md) and [`Agents/Zspace/`](Agents/Zspace/README.md) each have a `README.md` saying what is in them and how to use them.
 
-The page that shows a repository's `.dev/` folders, [Cyberspace explorer](https://github.com/david-brandt-the-icelander/cyberspace-explorer), lives in its own repository, at <https://icelander.net/v1/apps/cyberspace-explorer>.
+The zspace-explorer, the page that shows a zspace, lives in its own repository.

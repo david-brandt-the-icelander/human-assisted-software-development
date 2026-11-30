@@ -1,0 +1,24 @@
+{
+  "kind": "area",
+  "title": "Agents",
+  "entities": [
+    {
+      "id": "agents",
+      "title": "Agents",
+      "summary": "The skills an agent follows to document a repository in a zspace, an example zspace, and the schema and checker of the standard.",
+      "purpose": "`Skills/` holds one folder per skill: the describe-* skills for the four diagrams, the five behavior views, actors and knowledge documents, and populate-dev, which decides what an area needs. `Knowledge/` holds the rules for writing knowledge. `Zspace/` holds the standard's schema and its checker. `Examples/` is one fictional zspace with a document of every kind the skills write.",
+      "boundaries": [
+        "`Skills/`, `Zspace/` and, optionally, `Examples/` are copied whole to `Meta/Agents/` in other repositories. The skills' instructions name those paths; `Agents/` itself is not copied.",
+        "Everything in `Examples/` is fictional and says so: it describes a made-up worker in `src/ExampleWorker`, not this repository.",
+        "The checker shows that documents are well-formed and their references resolve, not that they are true; truth is checked by reading the sources a document cites."
+      ],
+      "evidenceStatus": "documented",
+      "sources": [
+        {
+          "path": "Agents/Skills/README.md",
+          "symbol": "The skills"
+        }
+      ]
+    }
+  ]
+}

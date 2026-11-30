@@ -1,0 +1,34 @@
+{
+  "kind": "component",
+  "title": "human-assisted-software-development: its parts",
+  "description": "The agent-facing part of the repository, and the standard it follows.",
+  "sources": [
+    {
+      "path": "README.md",
+      "symbol": "Layout"
+    }
+  ],
+  "components": [
+    {
+      "id": "agents",
+      "name": "Agents",
+      "responsibility": "The skills, the example zspace and the checker that other repositories copy.",
+      "area": "Agents",
+      "diagram": "Agents#component"
+    },
+    {
+      "id": "standard",
+      "name": "The zspace metadata standard",
+      "responsibility": "Defines the format of the documents the skills write, and its schema and checker.",
+      "external": true
+    }
+  ],
+  "relationships": [
+    {
+      "from": "agents",
+      "to": "standard",
+      "kind": "depends-on",
+      "description": "Follows its format, and keeps copies of its schema and checker."
+    }
+  ]
+}

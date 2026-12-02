@@ -19,7 +19,7 @@
           "symbol": "check"
         }
       ],
-      "responsibility": "Tests a zspace against the standard's schema, then checks that ids are unique and every reference resolves.",
+      "responsibility": "Tests a zspace against the standard's schema, then checks that ids are unique, every reference resolves, every backlog record has an anchor, every task is part of a backlog or tasks record, and team references name teams.",
       "operations": [
         {
           "path": "Agents/Zspace/check.py",

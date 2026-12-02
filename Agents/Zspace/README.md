@@ -1,6 +1,6 @@
 # Zspace
 
-What a repository needs in order to check its zspace: the JSON Schema of the [zspace metadata standard](https://zazzcat.com/pearls/zspace-metadata-standard.md), version 1, draft 6, and its reference checker. They are copies; the standard is the source, so change them there and copy them here.
+What a repository needs in order to check its zspace: the JSON Schema of the [zspace metadata standard](https://zazzcat.com/pearls/zspace-metadata-standard.md), version 1, draft 7, and its reference checker. They are copies; the standard is the source, so change them there and copy them here.
 
 | File | What |
 | --- | --- |
